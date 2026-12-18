@@ -11,9 +11,9 @@ import base64, re, qrcode
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'andre-dabit-cv.pdf'
-font='/usr/share/fonts/truetype/dejavu'
-pdfmetrics.registerFont(TTFont('R',font+'/DejaVuSans.ttf'))
-pdfmetrics.registerFont(TTFont('B',font+'/DejaVuSans-Bold.ttf'))
+font='/usr/share/fonts/truetype/lato'
+pdfmetrics.registerFont(TTFont('R',font+'/Lato-Regular.ttf'))
+pdfmetrics.registerFont(TTFont('B',font+'/Lato-Bold.ttf'))
 W,H=A4;L=43;R=43;CW=W-L-R
 D=HexColor('#242D38'); B=HexColor('#187BD2'); M=HexColor('#526577'); LINE=HexColor('#DDE5ED')
 c=canvas.Canvas(str(OUT),pagesize=A4); c.setTitle('Andre Dabit - Professional CV'); c.setAuthor('Andre Dabit')
