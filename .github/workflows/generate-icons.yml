@@ -1,0 +1,42 @@
+name: Generate CV app icons
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app-icon.svg'
+      - '.github/workflows/generate-icons.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Install rasterisation dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-cairosvg python3-pil
+      - name: Render app icons
+        run: |
+          python3 - <<'PY'
+          import io
+          import cairosvg
+          from PIL import Image
+          source=open('app-icon.svg','rb').read()
+          for size,name in [(180,'apple-touch-icon.png'),(192,'icon-192.png'),(512,'icon-512.png'),(512,'maskable-icon.png')]:
+              raw=cairosvg.svg2png(bytestring=source,output_width=size,output_height=size)
+              image=Image.open(io.BytesIO(raw)).convert('RGBA')
+              image.save(name,optimize=True)
+          frames=[]
+          for size in (16,32,48):
+              raw=cairosvg.svg2png(bytestring=source,output_width=size,output_height=size)
+              frames.append(Image.open(io.BytesIO(raw)).convert('RGBA'))
+          frames[-1].save('favicon.ico',sizes=[(16,16),(32,32),(48,48)],append_images=frames[:-1])
+          PY
+      - name: Publish rendered icons
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add apple-touch-icon.png icon-192.png icon-512.png maskable-icon.png favicon.ico
+          if ! git diff --cached --quiet; then git commit -m "Publish generated CV favicon and app icons"; git push; fi
