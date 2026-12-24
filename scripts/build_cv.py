@@ -47,13 +47,6 @@ def role(y,name,date,desc):
  return para(y,desc,8.8,12.3)-7
 
 index=(ROOT/'index.html').read_text(encoding='utf-8')
-academic_images=re.findall(r'class="academic-hero-photo"[^>]*><img src="data:image/webp;base64,([^"]+)',index)
-if len(academic_images)!=2: raise RuntimeError('Expected two original academic project images in website')
-academic_previews=[ImageReader(Image.open(BytesIO(base64.b64decode(raw))).convert('RGB')) for raw in academic_images]
-def academic_thumb(i,heading_y):
- c.setFillColor(HexColor('#F0F4F8'))
- c.roundRect(W-R-83,heading_y-39,83,42,6,stroke=0,fill=1)
- c.drawImage(academic_previews[i],W-R-80,heading_y-37,width=77,height=37,preserveAspectRatio=True,anchor='c')
 portrait=re.search(r'<img[^>]*alt="Portrait of Andre Dabit"[^>]*src="data:image/[^;]+;base64,([^"]+)',index)
 if portrait:
  img=Image.open(BytesIO(base64.b64decode(portrait.group(1)))).convert('RGB')
@@ -127,12 +120,10 @@ txt(L+3,y,'Western Sydney University',9.2,'B');right(W-R,y,'2026 - 2030 (expecte
 txt(L+3,y,'Bachelor of Construction Management (Honours)  |  In progress',8.5,'R',M);y-=20
 txt(L+3,y,'Oakhill College - Higher School Certificate',9.2,'B');right(W-R,y,'2025',8);y-=15
 y=para(y,'Industrial Technology Graphics, Business Studies and VET Construction, including advanced CAD design, automotive modelling, technical evaluation and a nominated HSC major work.',8.5,12);y-=5
-academic_thumb(0,y)
 txt(L+3,y,'REAN Automotives  |  Year 11 (2024)',8.9,'B',D);y-=14
-y=para(y,'Designed a luxury sports coupe and dealership, combining automotive CAD, architecture, brand identity and 3D visualisation.',8.25,11.2,width=CW-94);y-=6
-academic_thumb(1,y)
+y=para(y,'Designed a luxury sports coupe and dealership, combining automotive CAD, architecture, brand identity and 3D visualisation.',8.25,11.2);y-=8
 txt(L+3,y,'REAN Performance  |  Year 12 (2025)',8.9,'B',D);y-=14
-y=para(y,'Formula One-inspired racing car: aerodynamic and steering research, CAD design and a scaled physical model; SHAPE nominated.',8.25,11.2,width=CW-94);y-=8
+y=para(y,'Formula One-inspired racing car: aerodynamic and steering research, CAD design and a scaled physical model; SHAPE nominated.',8.25,11.2);y-=8
 y=section(y,'06','Licences and training')
 for left,righttext in [
 ('General Construction Induction (White Card)','Licence to Perform Dogging'),
