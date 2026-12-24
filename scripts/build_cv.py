@@ -106,9 +106,9 @@ txt(L+3,y,'Western Sydney University',9.2,'B');right(W-R,y,'2026 - 2030 (expecte
 txt(L+3,y,'Bachelor of Construction Management (Honours)  |  In progress',8.5,'R',M);y-=20
 txt(L+3,y,'Oakhill College - Higher School Certificate',9.2,'B');right(W-R,y,'2025',8);y-=15
 y=para(y,'Industrial Technology Graphics, Business Studies and VET Construction, including advanced CAD design, automotive modelling, technical evaluation and a nominated HSC major work.',8.5,12);y-=5
-txt(L+3,y,'REAN Automotives  |  Year 11 (2024)',8.9,'B',B);y-=14
+txt(L+3,y,'REAN Automotives  |  Year 11 (2024)',8.9,'B',D);y-=14
 y=para(y,'Designed a luxury sports coupe and dealership, combining automotive CAD, architecture, brand identity and 3D visualisation.',8.25,11.2);y-=4
-txt(L+3,y,'REAN Performance  |  Year 12 (2025)',8.9,'B',B);y-=14
+txt(L+3,y,'REAN Performance  |  Year 12 (2025)',8.9,'B',D);y-=14
 y=para(y,'Formula One-inspired racing car: aerodynamic and steering research, CAD design and a scaled physical model; SHAPE nominated.',8.25,11.2);y-=8
 y=section(y,'06','Licences and training')
 for left,righttext in [
