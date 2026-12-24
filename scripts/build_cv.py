@@ -106,8 +106,8 @@ projects=[
 ('SALT','4 Twenty Second Avenue, Palm Beach QLD','23 apartments  |  Active construction')]
 for i,(name,loc,stats) in enumerate(projects,1):
  txt(L+3,y,f'{i:02}',8.4,'B',B);txt(L+30,y,name,9.1,'B');right(W-R,y,stats,7.8,'R',M)
- txt(L+30,y-13,loc,8.1,'R',M);y-=25
-rule(y+7);y-=11
+ txt(L+30,y-13,loc,8.1,'R',M);y-=21
+rule(y+3);y-=11
 y=section(y,'05','Education and technical design')
 txt(L+3,y,'Western Sydney University',9.2,'B');right(W-R,y,'2026 - 2030 (expected)',7.8);y-=15
 txt(L+3,y,'Bachelor of Construction Management (Honours)  |  In progress',8.5,'R',M);y-=20
