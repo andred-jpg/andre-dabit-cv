@@ -73,9 +73,9 @@ y-=8
 y=section(y,'03','Professional experience')
 y=group(y,'DRAYCON BUILDING','NOV 2022 - PRESENT')
 for title,date,desc in [
-('Site Foreman','Oct 2026 - Present','Coordinates daily site operations, specialist trades, labour resources, construction logistics, certification interfaces and completion activities across residential developments.'),
-('Systems Administrator','Oct 2026 - Present','Supports company-wide technology systems, operational workflows and digital information management alongside active construction responsibilities.'),
-('Contract Administrator','Jan 2026 - Oct 2026','Assisted with subcontractor agreements, claims, invoices, commercial documentation and communications between site and project management.'),
+('Site Foreman','Jun 2026 - Present','Coordinates daily site operations, specialist trades, labour resources, construction logistics, certification interfaces and completion activities across residential developments.'),
+('Systems Administrator','Jan 2024 - Present','Supports company-wide technology systems, operational workflows and digital information management alongside active construction responsibilities.'),
+('Contract Administrator','Jan 2026 - Jun 2026','Assisted with subcontractor agreements, claims, invoices, commercial documentation and communications between site and project management.'),
 ('Junior Contracts Administrator','Jan 2024 - Jan 2026','Supported contract records, subcontractor correspondence, project documentation and general commercial administration.'),
 ('Construction Labourer','Nov 2022 - Jan 2024','Performed site preparation, material handling, construction support and practical labouring across active building projects.')
 ]:y=role(y,title,date,desc)
