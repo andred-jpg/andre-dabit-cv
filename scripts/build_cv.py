@@ -36,7 +36,7 @@ def para(y,s,size=8.9,leading=12.7,indent=3,color=M,width=None):
  return y
 def section(y,no,title):
  txt(L,y,no,8.5,'B',B);txt(L+27,y,title.upper(),10,'B');rule(y-8)
- return y-25
+ return y-22
 def footer(n):
  rule(37);txt(L,24,'ANDRE DABIT  /  PROFESSIONAL CURRICULUM VITAE',7,'B',M);right(W-R,24,f'{n:02} / 02',8,'B',B)
 def group(y,name,date):
@@ -109,7 +109,7 @@ projects=[
 column_gap=17
 column_width=(CW-column_gap)/2
 for row_index in range(3):
- row_y=y-row_index*52
+ row_y=y-row_index*48
  for col_index in range(2):
   i=row_index*2+col_index
   name,loc,stats=projects[i]
@@ -121,7 +121,7 @@ for row_index in range(3):
   c.setStrokeColor(LINE)
   c.setLineWidth(.6)
   c.line(x,row_y-38,x+column_width-5,row_y-38)
-y-=3*52+6
+y-=3*48+6
 y=section(y,'05','Education and technical design')
 txt(L+3,y,'Western Sydney University',9.2,'B');right(W-R,y,'2026 - 2030 (expected)',7.8);y-=15
 txt(L+3,y,'Bachelor of Construction Management (Honours)  |  In progress',8.5,'R',M);y-=20
