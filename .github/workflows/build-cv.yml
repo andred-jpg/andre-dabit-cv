@@ -36,5 +36,6 @@ jobs:
           git add andre-dabit-cv.pdf
           if ! git diff --cached --quiet; then
             git commit -m "Publish revised executive CV PDF"
+            git pull --rebase origin main
             git push origin HEAD:main
           fi
