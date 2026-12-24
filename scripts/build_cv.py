@@ -75,8 +75,8 @@ y=group(y,'DRAYCON BUILDING','NOV 2022 - PRESENT')
 for title,date,desc in [
 ('Site Foreman','Jun 2026 - Present','Coordinates daily site operations, specialist trades, labour resources, construction logistics, certification interfaces and completion activities across residential developments.'),
 ('Systems Administrator','Jan 2024 - Present','Supports company-wide technology systems, operational workflows and digital information management alongside active construction responsibilities.'),
-('Contract Administrator','Jan 2026 - Jun 2026','Assisted with subcontractor agreements, claims, invoices, commercial documentation and communications between site and project management.'),
-('Junior Contracts Administrator','Jan 2024 - Jan 2026','Supported contract records, subcontractor correspondence, project documentation and general commercial administration.'),
+('Contract Administrator','Jan 2025 - Jun 2026','Assisted with subcontractor agreements, claims, invoices, commercial documentation and communications between site and project management.'),
+('Junior Contracts Administrator','Jan 2024 - Jan 2025','Supported contract records, subcontractor correspondence, project documentation and general commercial administration.'),
 ('Construction Labourer','Nov 2022 - Jan 2024','Performed site preparation, material handling, construction support and practical labouring across active building projects.')
 ]:y=role(y,title,date,desc)
 y=group(y-1,'REANCON PTY LTD','AUG 2025 - PRESENT')
@@ -105,7 +105,11 @@ y=section(y,'05','Education and technical design')
 txt(L+3,y,'Western Sydney University',9.2,'B');right(W-R,y,'2026 - 2030 (expected)',7.8);y-=15
 txt(L+3,y,'Bachelor of Construction Management (Honours)  |  In progress',8.5,'R',M);y-=20
 txt(L+3,y,'Oakhill College - Higher School Certificate',9.2,'B');right(W-R,y,'2025',8);y-=15
-y=para(y,'Industrial Technology Graphics, Business Studies and VET Construction. Developed architectural and product-design work through school, progressing from a 3D watch and building concepts to a sports coupe, automotive dealership and CAD-designed Formula 1-style vehicle with aerodynamic and mechanical considerations.',8.5,12);y-=10
+y=para(y,'Industrial Technology Graphics, Business Studies and VET Construction, including advanced CAD design, automotive modelling, technical evaluation and a nominated HSC major work.',8.5,12);y-=5
+txt(L+3,y,'REAN Automotives  |  Year 11 (2024)',8.9,'B',B);y-=14
+y=para(y,'Designed a luxury sports coupe and dealership, combining automotive CAD, architecture, brand identity and 3D visualisation.',8.25,11.2);y-=4
+txt(L+3,y,'REAN Performance  |  Year 12 (2025)',8.9,'B',B);y-=14
+y=para(y,'Formula One-inspired racing car: aerodynamic and steering research, CAD design and a scaled physical model; SHAPE nominated.',8.25,11.2);y-=8
 y=section(y,'06','Licences and training')
 for left,righttext in [
 ('General Construction Induction (White Card)','Licence to Perform Dogging'),
@@ -127,6 +131,8 @@ qbuf=BytesIO();q.make_image(fill_color='#242D38',back_color='white').convert('RG
 c.drawImage(ImageReader(qbuf),W-R-54,64,width=54,height=54)
 txt(L,93,'VIEW INTERACTIVE PROFESSIONAL CV',8.4,'B',B)
 txt(L,78,'andre-dabit.vercel.app',9,'B')
-txt(L,63,'Project details, career history and professional links',8,'R',M)
+txt(L,63,'Full galleries, project information and professional links',8,'R',M)
+txt(L,48,'Connect on LinkedIn: linkedin.com/in/andre-dabit-7b06a4243',7.5,'B',B)
+c.linkURL('https://www.linkedin.com/in/andre-dabit-7b06a4243/',(L,43,W-R-65,59),relative=0)
 c.linkURL('https://andre-dabit.vercel.app',(L,60,W-R,120),relative=0)
 footer(2);c.save();print(OUT)
