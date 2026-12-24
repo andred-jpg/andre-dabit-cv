@@ -104,10 +104,24 @@ projects=[
 ('Boutique','17 Parneno Street, Chevron Island QLD','42 apartments  |  Completed'),
 ('Waverley Gardens','15 Waverley Street, Southport QLD','60 apartments  |  Completed'),
 ('SALT','4 Twenty Second Avenue, Palm Beach QLD','23 apartments  |  Active construction')]
-for i,(name,loc,stats) in enumerate(projects,1):
- txt(L+3,y,f'{i:02}',8.4,'B',B);txt(L+30,y,name,9.1,'B');right(W-R,y,stats,7.8,'R',M)
- txt(L+30,y-13,loc,8.1,'R',M);y-=21
-rule(y+3);y-=11
+# Balanced two-column portfolio keeps each project's title, location and
+# scale in its own block; no row can collide with the next project.
+column_gap=17
+column_width=(CW-column_gap)/2
+for row_index in range(3):
+ row_y=y-row_index*52
+ for col_index in range(2):
+  i=row_index*2+col_index
+  name,loc,stats=projects[i]
+  x=L+3+col_index*(column_width+column_gap)
+  txt(x,row_y,f'{i+1:02}',8.4,'B',B)
+  txt(x+24,row_y,name,8.8,'B')
+  txt(x+24,row_y-15,loc,7.65,'R',M)
+  txt(x+24,row_y-28,stats,7.4,'R',M)
+  c.setStrokeColor(LINE)
+  c.setLineWidth(.6)
+  c.line(x,row_y-38,x+column_width-5,row_y-38)
+y-=3*52+6
 y=section(y,'05','Education and technical design')
 txt(L+3,y,'Western Sydney University',9.2,'B');right(W-R,y,'2026 - 2030 (expected)',7.8);y-=15
 txt(L+3,y,'Bachelor of Construction Management (Honours)  |  In progress',8.5,'R',M);y-=20
